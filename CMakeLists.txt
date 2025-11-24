@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.31...4.0)
+
+project(
+  hvmm
+  VERSION 0.1
+  DESCRIPTION "A CLI Virtual Machine manager for Windows"
+  LANGUAGES CXX
+)
+
+if("${CMAKE_GENERATOR_PLATFORM}" MATCHES "x64|amd64|" OR "${TARGET_PLATFORM}" MATCHES "x64|amd64|")
+    set(TARGET_PLATFORM "x64")
+    set(TEST_DISTRO_PLATFORM "amd64")
+else()
+    message(FATAL_ERROR "Unsupported platform: ${CMAKE_GENERATOR_PLATFORM}")
+endif()
+
+if (${TARGET_PLATFORM} STREQUAL "x64")
+    add_compile_definitions(_AMD64_)
+endif()
+
+if (CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
+  set(CMAKE_CXX_STANDARD 23 CACHE STRING "The C++ standard to use")
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  set(CMAKE_CXX_EXTENSIONS OFF)
+endif()
+
+add_subdirectory(src)
+add_subdirectory(apps)
