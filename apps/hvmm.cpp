@@ -1,7 +1,13 @@
+#include <print>
+
 #include <hvmm/lib.hpp>
 
-int main()
+#include "cli.hpp"
+
+int main(int argc, char** argv)
 {
-    auto op = hcs::create_operation();
+    cli::parser p(argc, argv);
+    std::println("{}", p.flag("h", "help") ? "You need help" : "No help for you");
+
     return hcs::f();
 }

@@ -1,4 +1,4 @@
-add_executable(hvmm hvmm.cpp)
+add_executable(hvmm hvmm.cpp cli.hpp)
 target_compile_features(hvmm PRIVATE cxx_std_23)
 target_link_libraries(
   hvmm
