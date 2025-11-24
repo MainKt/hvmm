@@ -11,8 +11,7 @@ namespace hcs {
 
 using json = nlohmann::json;
 
-template <auto Fn>
-struct handle_deleter {
+template <auto Fn> struct handle_deleter {
     void operator()(auto op) const
     {
         if (op != nullptr)

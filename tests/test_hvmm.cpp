@@ -3,7 +3,4 @@
 
 #include <hvmm/lib.hpp>
 
-TEST_CASE("Quick check")
-{
-    REQUIRE(hcs::f() == 0);
-}
+TEST_CASE("Quick check") { REQUIRE(hcs::f() == 0); }

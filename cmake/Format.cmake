@@ -1,12 +1,15 @@
 find_program(CLANG_FORMAT_EXE clang-format)
 if(NOT CLANG_FORMAT_EXE)
-    message(WARNING "clang-format not found. 'format' target will be unavailable.")
+    message(WARNING
+      "clang-format not found. 'format' target will be unavailable.")
 else()
   set(CLANG_FORMAT_FILE "${CMAKE_SOURCE_DIR}/.clang-format")
 
   if(NOT EXISTS "${CLANG_FORMAT_FILE}")
-      file(WRITE "${CLANG_FORMAT_FILE}" "BasedOnStyle: WebKit")
-      message(STATUS "Generated default .clang-format (WebKit style) at ${CLANG_FORMAT_FILE}")
+        file(WRITE
+          "${CLANG_FORMAT_FILE}"
+          "BasedOnStyle: WebKit\nColumnLimit: 80")
+        message(STATUS "Generated .clang-format  at ${CLANG_FORMAT_FILE}")
   endif()
 
   set(FORMAT_DIRS
