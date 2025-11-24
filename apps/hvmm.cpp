@@ -1,6 +1,7 @@
 #include <print>
 
 #include <hvmm/lib.hpp>
+#include <hvmm/schema.hpp>
 
 #include "cli.hpp"
 
