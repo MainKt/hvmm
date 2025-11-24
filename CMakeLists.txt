@@ -31,6 +31,9 @@ include(FetchContent)
 add_subdirectory(src)
 add_subdirectory(apps)
 
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
+include(Format)
+
 if ((CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME OR HVMM_BUILD_TESTING)
   AND BUILD_TESTING)
   add_subdirectory(tests)

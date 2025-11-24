@@ -5,6 +5,5 @@
 
 TEST_CASE("Quick check")
 {
-    REQUIRE( hcs::f() == 0 );
+    REQUIRE(hcs::f() == 0);
 }
-
