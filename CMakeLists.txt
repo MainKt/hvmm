@@ -36,6 +36,8 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(json)
 
+set(MS_LINK_LIBRARIES RuntimeObject.lib computecore.lib computenetwork.lib)
+
 add_subdirectory(src)
 add_subdirectory(apps)
 

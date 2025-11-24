@@ -1,9 +1,7 @@
-#include <print>
-
 #include <hvmm/lib.hpp>
 
 int main()
 {
-    std::println("{}", hcs::some_json().dump());
+    auto op = hcs::create_operation();
     return hcs::f();
 }
