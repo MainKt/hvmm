@@ -22,7 +22,16 @@ if (CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
   set(CMAKE_CXX_STANDARD 23 CACHE STRING "The C++ standard to use")
   set(CMAKE_CXX_STANDARD_REQUIRED ON)
   set(CMAKE_CXX_EXTENSIONS OFF)
+
+  include(CTest)
 endif()
+
+include(FetchContent)
 
 add_subdirectory(src)
 add_subdirectory(apps)
+
+if ((CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME OR HVMM_BUILD_TESTING)
+  AND BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
