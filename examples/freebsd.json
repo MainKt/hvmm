@@ -1,0 +1,47 @@
+{
+  "Owner": "FreeBSD-hvmm",
+  "SchemaVersion": {
+    "Major": 2,
+    "Minor": 3
+  },
+  "ShouldTerminateOnLastHandleClosed": false,
+  "VirtualMachine": {
+    "Chipset": {
+      "Uefi": {
+        "BootThis": {
+          "DevicePath": "Primary disk",
+          "DiskNumber": 0,
+          "DeviceType": "ScsiDrive"
+        }
+      }
+    },
+    "ComputeTopology": {
+      "Memory": {
+        "Backing": "Virtual",
+        "SizeInMB": 2048
+      },
+      "Processor": {
+        "Count": 1
+      }
+    },
+    "Devices": {
+      "Battery": {},
+      "ComPorts": {
+        "0": {
+          "NamedPipe" : "\\\\.\\pipe\\freebsd_pipe"
+        }
+      },
+      "Scsi" : {
+        "Primary disk": {
+          "Attachments": {
+            "0": {
+              "Type": "VirtualDisk",
+              "Path" : "C:\\HCS\\freebsd.vhdx"
+            }
+          }
+        }
+      }
+    },
+    "StopOnReset": true
+  }
+}
