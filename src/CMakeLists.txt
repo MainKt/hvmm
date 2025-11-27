@@ -1,4 +1,5 @@
-file(GLOB HVMM_HEADER_LIST CONFIGURE_DEPENDS "${hvmm_SOURCE_DIR}/include/hvmm/*.hpp")
+file(GLOB HVMM_HEADER_LIST
+  CONFIGURE_DEPENDS "${hvmm_SOURCE_DIR}/include/hvmm/*.hpp")
 
 add_library(hvmm_library lib.cpp ${HVMM_HEADER_LIST})
 target_link_libraries(
